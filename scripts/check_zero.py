@@ -664,7 +664,7 @@ def main(argv=None) -> int:
         print("- 各量表 α ≥ 0.70（若样本量足够）。")
     if res["kmo"] is not None:
         print("- KMO ≥ 0.70 才适合做因子分析；Bartlett 需 p < 0.05。" if res["kmo"] >= 0.7 else "- KMO < 0.70：因子分析结果需谨慎。")
-    print("\n（免费体检只做这些。完整版《问卷数据分析官 SurveyStat》另含 EFA 因子载荷、t/ANOVA/卡方、相关、回归、中介、调节、结论与 Word/HTML 报告。说明/样例/购买：https://11ky-code.github.io/sky-survey-analyst/ — ¥9.9 买断 / ¥39.9 人工代分析。）")
+    print("\n（免费体检只做这些。完整版《问卷数据分析官 SurveyStat》另含 EFA 因子载荷、t/ANOVA/卡方、相关、回归、中介、调节、结论与 Word/HTML 报告。说明/样例/购买：https://11ky-code.github.io/sky-survey-analyst/ — ¥9.9 买断 / ¥39.9 人工代分析。新用户可先免费体验一次完整报告：数据+维度发到 25007729+sky@siswa.um.edu.my（标题 SurveyStat 体验），24 小时内回 Word+HTML。）")
     return 0
 
 
