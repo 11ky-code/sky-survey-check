@@ -10,12 +10,21 @@
 - 算：每个量表的 Cronbach's α、McDonald's ω、n、题数；KMO（总体）、Bartlett 球形检验；Harman 单因子第一主成分解释率。
 - 说：哪些量表信度偏低、KMO/Bartlett 是否支持因子分析、样本量是否够；如实提示局限。
 
-## 安装 & 用
+## 用法（零依赖版，推荐：不用装包）
+
+```bash
+python3 scripts/check_zero.py survey.xlsx                     # 自动识别 Likert，合并为「总量表」
+python3 scripts/check_zero.py survey.xlsx \
+  --scales "服务品质:Q1,Q2,Q3,Q4; 满意度:Q5,Q6,Q7" --reverse "Q4" --points 5
+```
+
+纯标准库（Python 3.9+），无需 pip install；支持 .xlsx/.csv、问卷星两行表头、文本 Likert、重复/直线作答、α、KMO、Bartlett、Harman。
+
+## pandas 版（可选，多 McDonald ω）
 
 ```bash
 python3 -m pip install -r requirements.txt
-python3 scripts/check_cli.py survey.xlsx                    # 自动识别 Likert 题，合并为「总量表」
-python3 scripts/check_cli.py survey.xlsx --config config.yaml   # 指定维度/反向题（推荐）
+python3 scripts/check_cli.py survey.xlsx --config config.yaml
 ```
 
 config.yaml 只需要 `variables.scales`，与完整版 SurveyStat 同格式：
@@ -23,7 +32,7 @@ config.yaml 只需要 `variables.scales`，与完整版 SurveyStat 同格式：
 ```yaml
 variables:
   scales:
-    服务品质: { items: [Q1, Q2, Q3, Q4], reverse: [Q4] }
+    服务品质: { items: [Q1, Q2, Q3, Q4], reverse: [Q4], likert_points: 5 }
     满意度:   { items: [Q5, Q6, Q7] }
 ```
 

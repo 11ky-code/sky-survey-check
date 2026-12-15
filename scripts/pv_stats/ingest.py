@@ -413,6 +413,15 @@ def detect_likert_columns(survey: SurveyData, exclude: set[str] | None = None) -
     return candidates
 
 
+_OPEN_TEXT_HINTS = ("备注", "建议", "意见", "留言", "原因", "说明", "其他请", "文本", "开放", "请补充", "感受", "评价说明")
+
+
+def looks_like_open_text(name: str) -> bool:
+    """按列名判断是否像开放文本（备注/建议/意见…）。"""
+    key = _norm_key(name)
+    return any(hint in key for hint in _OPEN_TEXT_HINTS)
+
+
 def _looks_like_metadata(name: str) -> bool:
     key = _norm_key(name)
     return any(pattern in key for pattern in _METADATA_PATTERNS)
@@ -424,6 +433,8 @@ def detect_demographics(survey: SurveyData, exclude: set[str] | None = None) -> 
     result: list[str] = []
     for col in survey.df.columns:
         if col in excluded or _looks_like_metadata(col):
+            continue
+        if looks_like_open_text(col):
             continue
         col_type = survey.types.get(col)
         if col_type == "categorical":

@@ -26,7 +26,9 @@ def compute_kmo(corr: np.ndarray, n: int, items: list[str]) -> dict[str, Any] | 
     if k < 2:
         return None
     try:
-        inv = np.linalg.pinv(corr)
+        if np.linalg.matrix_rank(corr) < k:
+            return None
+        inv = np.linalg.inv(corr)
     except np.linalg.LinAlgError:
         return None
     diag = np.sqrt(np.clip(np.diag(inv), 1e-12, None))
@@ -196,6 +198,16 @@ def validity_analysis(
         blank["notes"] = notes + ["题项相关矩阵无法计算（可能存在常数列或数据异常）。"]
         return blank
     k = len(unique_items)
+    try:
+        cond = float(np.linalg.cond(corr))
+        rank = int(np.linalg.matrix_rank(corr))
+    except np.linalg.LinAlgError:
+        cond, rank = float("inf"), 0
+    if rank < k or not np.isfinite(cond) or cond > 1e10:
+        blank["notes"] = notes + [
+            "相关矩阵奇异或近乎奇异（题项间存在完全/近完全线性相关），KMO、Bartlett 与因子分析不适用；请检查重复题项或恒定题项。"
+        ]
+        return blank
     if n < 5 * k:
         notes.append(
             f"样本量 n = {n} 低于题项数的 5 倍（{5 * k}）；KMO 与因子分析结果稳定性有限，仅供参考。"

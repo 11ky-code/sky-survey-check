@@ -40,7 +40,7 @@ def _citc(sub: pd.DataFrame, item: str) -> float | None:
 
 
 def mcdonald_omega(sub: pd.DataFrame) -> float | None:
-    """单因子 McDonald's ω（ML 因子载荷）：(Σλ)² / ((Σλ)² + Σ(1-λ²))。"""
+    """单因子 McDonald's ω（主因子法 Principal Axis 载荷）：(Σλ)² / ((Σλ)² + Σ(1-λ²))。"""
     k = int(sub.shape[1])
     if k < 2 or int(sub.shape[0]) < 3:
         return None
@@ -71,19 +71,32 @@ def reliability_analysis(df: pd.DataFrame, scales_resolved: dict[str, dict[str, 
     results: list[dict[str, Any]] = []
     for name, spec in scales_resolved.items():
         items = list(spec["items"])
-        sub = _complete_frame(df, items)
-        n = int(len(sub))
-        alpha = cronbach_alpha(sub) if sub.shape[1] >= 2 else None
-        omega = mcdonald_omega(sub) if sub.shape[1] >= 2 else None
+        full = _complete_frame(df, items)
+        # 零方差题项（常数题）不参与 α/ω/CITC 计算，标记 deleted=True 并说明
+        usable: list[str] = []
+        dropped: list[str] = []
+        for item in items:
+            if item in full.columns and len(full) >= 2 and float(full[item].std(ddof=1)) > 0:
+                usable.append(item)
+            else:
+                dropped.append(item)
+        sub = full[usable] if usable else full.iloc[:, :0]
+        n = int(len(sub)) if usable else 0
+        alpha = cronbach_alpha(sub) if len(usable) >= 2 else None
+        omega = mcdonald_omega(sub) if len(usable) >= 2 else None
         rows: list[dict[str, Any]] = []
         for item in items:
-            if n > 0 and item in sub.columns:
+            in_sub = item in sub.columns
+            if n > 0 and in_sub:
                 mean = fnum(sub[item].mean())
                 sd = fnum(sub[item].std(ddof=1)) if n >= 2 else None
+            elif n > 0 and item in full.columns:
+                mean = fnum(full[item].mean())
+                sd = fnum(full[item].std(ddof=1)) if n >= 2 else None
             else:
                 mean = sd = None
-            citc = _citc(sub, item) if n > 2 else None
-            if sub.shape[1] - 1 >= 2:
+            citc = _citc(sub, item) if (in_sub and n > 2) else None
+            if len(usable) >= 2 and in_sub and len(usable) - 1 >= 2:
                 alpha_deleted = cronbach_alpha(sub.drop(columns=[item]))
             else:
                 alpha_deleted = None
@@ -94,17 +107,18 @@ def reliability_analysis(df: pd.DataFrame, scales_resolved: dict[str, dict[str, 
                     "sd": sd,
                     "citc": fnum(citc),
                     "alpha_if_deleted": fnum(alpha_deleted),
-                    "deleted": False,
+                    "deleted": bool(item in dropped),
                 }
             )
         results.append(
             {
                 "scale": name,
-                "n_items": len(items),
+                "n_items": len(usable),
                 "n": n,
                 "alpha": fnum(alpha),
                 "omega": fnum(omega),
                 "items": rows,
+                "dropped_items": dropped,
             }
         )
     return results
@@ -115,6 +129,17 @@ def reliability_warnings(results: list[dict[str, Any]]) -> list[str]:
     for entry in results:
         scale = entry.get("scale", "")
         alpha = entry.get("alpha")
+        dropped = entry.get("dropped_items") or []
+        if dropped:
+            warnings.append(
+                f"量表“{scale}”的题项 {'、'.join(dropped)} 方差为零（常数题），已从信度计算中剔除；请检查题项与编码。"
+            )
+        n_val = entry.get("n") or 0
+        k_val = entry.get("n_items") or 0
+        if n_val and (n_val < 30 or (k_val and n_val < 5 * k_val)):
+            warnings.append(
+                f"量表“{scale}”的有效样本量 n={n_val}（{k_val} 题）偏小，Cronbach's α 估计不稳定，不宜作信度评级。"
+            )
         if entry.get("n_items", 0) < 2:
             warnings.append(f"量表“{scale}”少于 2 个题项，无法计算 Cronbach's α。")
         elif alpha is not None:

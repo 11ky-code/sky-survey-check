@@ -164,7 +164,7 @@ def main(argv: list[str] | None = None) -> int:
             print("- Bartlett 检验不显著，变量间相关性不足，不建议继续做因子分析。")
         for note in result["notes"][:4]:
             print(f"- {note}")
-        print("\n（以上只是体检。完整版《问卷数据分析官 SurveyStat》另含：EFA 因子载荷、差异检验、相关、回归、中介、调节、结论与写作建议，以及 Word 三线表 + HTML 报告。可在支付宝 SkillPay 搜「问卷数据分析官 SurveyStat」获取。）")
+        print("\n（以上只是体检。完整版《问卷数据分析官 SurveyStat》另含：EFA 因子载荷、差异检验、相关、回归、中介、调节、结论与写作建议，以及 Word 三线表 + HTML 报告。说明/样例/购买：https://11ky-code.github.io/sky-survey-analyst/ —— ¥9.9 买断，或 ¥39.9 人工代分析。）")
         return 0
     except ConfigError as exc:
         print(f"输入/配置错误：{exc}", file=sys.stderr)
