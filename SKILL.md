@@ -1,10 +1,10 @@
 ---
 name: 问卷数据体检
 slug: sky-survey-check
-version: 1.1.4
+version: 1.1.6
 displayName: 问卷数据体检 SurveyCheck（免费）
 summary: 免费的问卷数据体检（零依赖版）：读问卷星/Excel/CSV，自动识别量表题，检查重复/直线作答/缺失，算 Cronbach α、KMO、Bartlett、Harman 单因子，并给信效度建议。纯 Python 标准库，不装包、不联网、不上传。做完可把数据+维度发到订单邮箱，24h 出完整 Word/HTML 报告（新用户可免费体验一次）。
-description: 问卷数据体检 / 免费问卷分析 / 问卷数据检查 / 问卷星导出 / 量表 / Likert / 信度 / Cronbach α / 克隆巴赫 / KMO / Bartlett / 巴特利特球形检验 / 共同方法偏差 / Harman 单因子 / 数据清洗 / 直线作答 / 重复作答 / 反向计分 / spss 问卷 / 毕业论文问卷 / 论文数据 / SPSS 替代 / 人工代分析 / 24h 交付 / 论文数据分析报告。当用户上传问卷数据、想知道数据能不能用、信度效度如何、该怎么清洗，或想先免费看一下结果时使用。零依赖版只需 python3（不装任何包）；只做体检（数据质量 + 信度 + KMO/Bartlett/Harman）；完整的 EFA、差异/相关/回归/中介/调节与 Word/HTML 报告属于完整版《问卷数据分析官 SurveyStat》（说明/样例/购买：https://11ky-code.github.io/sky-survey-analyst/ ；**不想装环境可直接用浏览器在线版**：https://11ky-code.github.io/sky-survey-analyst/tool.html ）。
+description: 问卷数据体检 / 免费问卷分析 / 问卷数据检查 / 问卷星导出 / 量表 / Likert / 信度 / Cronbach α / 克隆巴赫 / KMO / Bartlett / 巴特利特球形检验 / 共同方法偏差 / Harman 单因子 / 数据清洗 / 直线作答 / 重复作答 / 反向计分 / spss 问卷 / 毕业论文问卷 / 论文数据 / SPSS 替代 / 人工代分析 / 24h 交付 / 论文数据分析报告。当用户上传问卷数据、想知道数据能不能用、信度效度如何、该怎么清洗，或想先免费看一下结果时使用。零依赖版只需 python3（不装任何包）；只做体检（数据质量 + 信度 + KMO/Bartlett/Harman）；完整的 EFA、差异/相关/回归/中介/调节与 Word/HTML 报告属于完整版《问卷数据分析官 SurveyStat》（说明/样例/购买：https://11ky-code.github.io/sky-survey-analyst/ ；**不想装环境可直接用浏览器在线版**：https://11ky-code.github.io/sky-survey-analyst/tool.html ）。需要完整报告：把数据+维度说明发到 25007729+sky@siswa.um.edu.my（标题 SurveyStat 体验；新用户免费体验一次，24h 回 Word/HTML），或看 https://11ky-code.github.io/sky-survey-analyst/buy.html （¥39.9 代分析）。
 license: Proprietary
 category: 数据分析
 tags: [问卷, 数据体检, 信度, 效度, KMO, Cronbach, 免费, 问卷星, 量表, 零依赖]
